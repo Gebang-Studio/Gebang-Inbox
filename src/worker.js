@@ -238,7 +238,7 @@ pre.body { margin: 16px 0 0; max-width: 72ch; white-space: pre-wrap; overflow-wr
     </div>
     <p id="loginError" class="error hidden" role="alert"></p>
     <button type="submit" class="btn primary block">Masuk</button>
-    <p class="hint">Lupa? Password-nya adalah secret <code>INBOX_PASSWORD</code> yang kamu set saat deploy.</p>
+    <p class="hint">Lupa? Password-nya adalah secret <code>INBOX_PASSWORD</code> yang kamu pasang setelah deploy.</p>
   </form>
 </div>
 
@@ -249,8 +249,7 @@ pre.body { margin: 16px 0 0; max-width: 72ch; white-space: pre-wrap; overflow-wr
     <h1 id="setupTitle">Inbox belum siap</h1>
     <p class="muted">Worker ini belum punya password. Set dulu, baru inbox bisa dibuka.</p>
     <ol class="steps">
-      <li>Jalankan <code>npx wrangler secret put INBOX_PASSWORD</code></li>
-      <li>Deploy ulang Worker</li>
+      <li>Jalankan <code>npx wrangler secret put INBOX_PASSWORD</code> (tidak perlu deploy ulang)</li>
       <li>Muat ulang halaman ini</li>
     </ol>
     <p class="hint">Panduan lengkap ada di README.md bagian &quot;Instalasi&quot;.</p>

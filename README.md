@@ -69,7 +69,7 @@ Kamu butuh salah satu AI agent yang bisa menjalankan perintah di komputer, misal
    Kalau ada error, baca bagian Troubleshooting di README.md dulu.
    ```
 
-4. Ikuti pertanyaan agent. Dua hal yang tetap kamu lakukan sendiri:
+4. Ikuti pertanyaan agent. Tiga hal yang tetap kamu lakukan sendiri:
    - Klik **Allow** di browser saat `wrangler login`.
    - Mengetik password saat diminta `wrangler secret put` (agent tidak boleh melihatnya).
    - Mengaktifkan Email Routing di dashboard Cloudflare (agent akan memandu).
@@ -121,7 +121,7 @@ Output-nya berisi baris seperti `database_id = "xxxxxxxx-xxxx-..."`. Salin nilai
 `database_id` di `wrangler.toml`. Kalau wrangler bertanya apakah mau menambahkan konfigurasi
 otomatis, jawab **No** (binding `DB` sudah disiapkan di file).
 
-Lalu buat tabel-tabelnya:
+Cek lagi: `database_id` di `wrangler.toml` sudah terisi (bukan `0000...`)? Kalau sudah, buat tabel-tabelnya:
 
 ```bash
 npx wrangler d1 migrations apply gebang-inbox-db --remote
@@ -134,6 +134,9 @@ Jawab **Yes** saat ditanya.
 ```bash
 npx wrangler deploy
 ```
+
+Kalau ini Worker pertama di akun kamu, wrangler mungkin meminta kamu memilih nama subdomain
+`workers.dev`. Ketik nama bebas (mis. nama kamu) lalu Enter.
 
 Di akhir output ada alamat seperti `https://gebang-inbox.<akun-kamu>.workers.dev`. Simpan alamat ini,
 itu halaman inbox kamu.
@@ -217,7 +220,8 @@ Data email dan password kamu tidak hilang.
 | Gejala | Penyebab & solusi |
 |---|---|
 | `node: command not found` / `npx: command not found` | Node.js belum terpasang. Pasang versi LTS dari <https://nodejs.org>, lalu **tutup dan buka lagi** Terminal. |
-| `npm ci` gagal "package-lock.json not found" | Kamu tidak berada di folder proyek. Jalankan `cd Gebang-Inbox` dulu. |
+| `npm ci` gagal: "can only install with an existing package-lock.json" atau `ENOENT ... package.json` | Kamu tidak berada di folder proyek. Jalankan `cd Gebang-Inbox` dulu. |
+| Windows: "running scripts is disabled on this system" | PowerShell memblokir `npm`/`npx`. Jalankan sekali: `Set-ExecutionPolicy -Scope CurrentUser RemoteSigned` (jawab Y), lalu ulangi perintahnya. |
 | `wrangler login` tidak membuka browser | Salin URL yang tercetak di Terminal ke browser secara manual. |
 | Halaman menampilkan **"Inbox belum siap"** | `INBOX_PASSWORD` belum dipasang. Ulangi langkah 6. |
 | `no such table: emails` / error 500 setelah login | Migrasi belum dijalankan ke database online. Ulangi `npx wrangler d1 migrations apply gebang-inbox-db --remote` (wajib pakai `--remote`). |

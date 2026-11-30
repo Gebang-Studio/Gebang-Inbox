@@ -27,14 +27,15 @@ Jelaskan setiap langkah dengan bahasa sederhana sebelum menjalankannya.
 1. Cek prasyarat: `node -v` (harus 20 atau lebih baru), `git --version`.
 2. `npm ci`
 3. `npx wrangler login` (browser terbuka, pengguna klik Allow).
-4. `cp wrangler.example.toml wrangler.toml`, lalu isi nilai bertanda `GANTI` dari tabel di atas.
+4. `cp wrangler.example.toml wrangler.toml` (Windows PowerShell: `Copy-Item wrangler.example.toml wrangler.toml`), lalu isi nilai bertanda `GANTI` dari tabel di atas.
 5. `npx wrangler d1 create gebang-inbox-db` → salin `database_id` dari output ke `wrangler.toml`.
    Kalau wrangler menawarkan menambahkan binding otomatis, jawab **No** (binding `DB` sudah ada).
-6. `npx wrangler d1 migrations apply gebang-inbox-db --remote`
-7. `npx wrangler deploy`
+6. Pastikan `database_id` di `wrangler.toml` sudah terisi, lalu `npx wrangler d1 migrations apply gebang-inbox-db --remote` (jawab Yes).
+7. `npx wrangler deploy`. Di akun baru, wrangler bisa meminta nama subdomain `workers.dev`: minta pengguna memilih nama.
 8. `npx wrangler secret put INBOX_PASSWORD` (pengguna mengetik password, minimal 16 karakter).
 9. Opsional: `npx wrangler secret put INBOX_API_KEY` (untuk akses API/otomasi).
-   Sarankan nilai acak: `node -e "console.log(require('crypto').randomBytes(24).toString('hex'))"`.
+   Minta **pengguna sendiri** membuat kunci acak di terminalnya (jangan kamu jalankan, supaya kunci
+   tidak masuk ke log chat): `node -e "console.log(require('crypto').randomBytes(24).toString('hex'))"`.
 10. Pandu pengguna di dashboard Cloudflare: domain → **Email** → **Email Routing** → aktifkan →
     tab **Routing rules** → **Catch-all address** → Action **Send to a Worker** → pilih Worker ini → Save.
 11. Verifikasi: buka URL Worker, login, kirim email tes dari Gmail ke `MAIN_ADDRESS`, klik refresh.
